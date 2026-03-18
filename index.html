@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KicksVerse | Больше чем обувь</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="splash-content">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="logo.jpg" alt="KicksVerse Logo" class="logo-img">
+                </a>
+            </div>
+            <button onclick="enterSite()">Войти в Verse</button>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">KICKSVERSE</div>
+            <ul>
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#blog">Блог</a></li>
+                <li><a href="#about">О нас</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="profile.html" style="text-decoration: none; color: inherit;"><span>Личный кабинет</span></a>
+                <a href="cart.html" class="nav-link-icon cart-wrapper-icon">
+                    <span>Корзина</span>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="banner-content">
+                <h2>НОВЫЙ ДРОП: AIR JORDAN 1 REVERSE</h2>
+                <p>Часть твоей истории начинается здесь.</p>
+                <button class="cta-button">Смотреть релиз</button>
+            </div>
+        </section>
+
+        <section id="catalog" class="catalog-section">
+            <div class="filters">
+                <button class="filter-btn active" data-category="all">Все</button>
+                <button class="filter-btn" data-category="hype">Hype</button>
+                <button class="filter-btn" data-category="essential">Essential</button>
+                <button class="filter-btn" data-category="custom">Custom</button>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <div class="product-card" data-category="hype">
+                    <div class="product-image">
+                        <img src="https://cdn.shopify.com/s/files/1/1626/5391/files/AJ1_Reverse_Shadow_1.jpg?v=1718099168" alt="Jordan Retro">
+                    </div>
+                    <div class="product-info">
+                        <h3>Jordan Retro High</h3>
+                        <p class="price">450 BYN</p>
+                        <span class="tag">Limited Edition</span>
+                        <button class="buy-btn" onclick="addToCart('Jordan Retro High', 450, 'sneaker1.jpg')">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="custom">
+                    <div class="product-image">
+                        <img src="https://cms-cdn.thesolesupplier.co.uk/2025/06/nike-air-force-1-low-invisible-woman-20-ib5724-100-side-1.jpg" alt="Sneaker">
+                    </div>
+                    <div class="product-info">
+                        <h3>AF1 "Cyber" Custom</h3>
+                        <p class="price">600 BYN</p>
+                        <span class="tag">Hand Painted</span>
+                        <button class="buy-btn" onclick="addToCart('AF1 Cyber Custom', 600, 'sneaker2.jpg')">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog" class="blog-section">
+            <h2 class="section-title">KicksVerse Media</h2>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://thumbs.dreamstime.com/b/hand-holding-fake-label-card-over-yellow-background-real-question-text-concept-misinformation-fraud-detection-fact-438301053.jpg" alt="Legit Check">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Гайд</span>
+                        <h3>Как отличить оригинал от подделки: Air Jordan 1</h3>
+                        <p>Разбираем детали прошивки, форму пятки и качество материалов.</p>
+                        <a href="post.html" class="read-more">Читать лонгрид →</a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://blog.lulu.com/content/images/2025/06/custom-wall-calendar.png" alt="Releases">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Релизы</span>
+                        <h3>Календарь дропов: Март 2026</h3>
+                        <p>Подробный разбор грядущих моделей и их культурной значимости.</p>
+                        <a href="" class="read-more">Смотреть календарь →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="about-container">
+                <div class="about-text">
+                    <h2 class="section-title">О проекте</h2>
+                    <p class="mission-statement">
+                        <strong>KicksVerse</strong> — это больше, чем магазин. Это технологичная площадка, созданная для объединения комьюнити любителей уличной культуры в СНГ. 
+                    </p>
+                    <p>
+                        Наша миссия — гарантировать подлинность каждого «статусного артефакта», который попадает в ваши руки. Мы сочетаем экспертный сервис с глубоким контентом, превращая покупку кроссовок в часть вашей личной истории.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-desc">Гарантия оригинальности </span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">Эксклюзив</span>
+                            <span class="stat-desc">Лимитированные релизы</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="logo_blue.jpg" alt="KicksVerse Community">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 KicksVerse (ИП Астахов М.А.). Гарантия подлинности.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function addToCart(name, price, img) {
+            // Получаем текущую корзину из памяти браузера или создаем пустую
+            let cart = JSON.parse(localStorage.getItem('kicksVerseCart')) || [];
+            
+            // Добавляем новый товар в массив
+            cart.push({ name, price, img });
+            
+            // Сохраняем обновленную корзину обратно в память
+            localStorage.setItem('kicksVerseCart', JSON.stringify(cart));
+            
+            alert('Кроссовки добавлены в корзину!');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+:root {
+    --red: #FB3640;
+    --dark-blue: #1D3461;
+    --gray: #605F5E;
+    --light-gray: #f4f4f4;
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Helvetica', sans-serif; /* Швейцарская школа */
+    background-color: var(--white);
+    color: #333;
+}
+
+/* Splash Screen */
+#splash-screen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: var(--dark-blue);
+    display: flex;            /* Включаем Flexbox */
+    justify-content: center;   /* Выравнивание по горизонтали */
+    align-items: center;       /* Выравнивание по вертикали */
+    z-index: 1000;
+    transition: opacity 0.8s ease;
+}
+
+.splash-content {
+    display: flex;
+    flex-direction: column;    /* Располагаем элементы (логотип и кнопку) в колонку */
+    align-items: center;       /* Выравниваем их по центру колонки */
+    gap: 30px;                 /* Расстояние между логотипом и кнопкой */
+    text-align: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 400px; /* Оптимальная высота для хедера */
+    width: auto;  /* Ширина подстроится автоматически, чтобы не искажать логотип */
+    display: block;
+    transition: transform 0.3s ease; /* Добавляем микровзаимодействие */
+    border-radius: 8px; /* Делает картинку идеально круглой */
+    object-fit: cover;
+}
+
+.splash-content button {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background-color: var(--red); /* Ваш фирменный цвет #FB3640 */
+    border-radius: 8px;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.splash-content button:hover {
+    background-color: #d62e36; /* Чуть темнее при наведении */
+    transform: scale(1.05);     /* Микровзаимодействие */
+}
+
+/* Header */
+header {
+    padding: 20px 5%;
+    border-bottom: 1px solid #ddd;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--dark-blue);
+}
+
+nav ul { display: flex; list-style: none; gap: 30px; }
+nav ul li a { text-decoration: none; color: var(--gray); font-weight: 500; }
+
+.nav-link-icon {
+    text-decoration: none;
+    color: var(--gray);
+    margin-left: 20px;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-link-icon:hover {
+    color: var(--red); /* #FB3640 */
+}
+
+/* Красный индикатор количества товаров */
+.cart-badge {
+    background-color: var(--red);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 50%;
+    position: absolute;
+    top: -10px;
+    right: -15px;
+    display: none; /* Скрыт по умолчанию, если корзина пуста */
+}
+
+.cart-wrapper-icon {
+    position: relative;
+}
+
+/* Hero Banner */
+.hero-banner {
+    height: 60vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://via.placeholder.com/1200x600?text=KicksVerse+Drop');
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.cta-button {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+/* Product Cards & Micro-interactions */
+
+/* Контейнер для кнопок фильтров */
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-top: 60px;
+    margin-bottom: 40px;
+    justify-content: center;
+}
+
+/* Базовый стиль кнопки фильтра */
+.filter-btn {
+    padding: 10px 25px;
+    font-family: 'Helvetica', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid var(--dark-blue);
+    background: transparent;
+    color: var(--dark-blue);
+    border-radius: 8px; /* Скругление */
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Состояние при наведении */
+.filter-btn:hover {
+    background-color: var(--light-gray);
+    transform: translateY(-2px);
+}
+
+/* Активное состояние (выбранный фильтр) */
+.filter-btn.active {
+    background-color: var(--dark-blue);
+    color: white;
+    box-shadow: 0 4px 12px rgba(29, 52, 97, 0.25);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 50px 5%;
+}
+
+.product-card {
+    border: 1px solid #eee;
+    transition: all 0.4s ease; /* Микровзаимодействие */
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.1) rotate(-5deg); /* Смена ракурса */
+}
+
+.product-image {
+    overflow: hidden;
+    background: var(--light-gray);
+}
+
+.product-image img {
+    width: 100%;
+    transition: transform 0.5s ease;
+}
+
+/* Кнопка в карточке товара */
+.product-card .buy-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background-color: var(--red); /* #FB3640 */
+    color: white;
+    border: none;
+    border-radius: 6px; /* Чуть меньше скругление для строгости */
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+/* Эффект при наведении на кнопку покупки */
+.product-card .buy-btn:hover {
+    background-color: #1D3461; /* Смена цвета на синий при наведении */
+    letter-spacing: 2px; /* Технологичный эффект расширения текста */
+    box-shadow: 0 5px 15px rgba(251, 54, 64, 0.3);
+}
+
+/* Добавим микровзаимодействие: кнопка немного «проседает» при нажатии */
+.product-card .buy-btn:active {
+    transform: scale(0.97);
+}
+
+.product-info { padding: 20px; }
+.tag { color: var(--red); font-size: 0.8rem; font-weight: bold; }
+
+/* Стили Блога */
+.blog-section { padding: 80px 5%; background: #f9f9f9; }
+.section-title { font-size: 2.5rem; text-transform: uppercase; margin-bottom: 40px; color: var(--dark-blue); }
+.blog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.blog-card { background: white; border-radius: 4px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.blog-content { padding: 25px; }
+.blog-tag { color: var(--red); font-weight: bold; font-size: 0.75rem; text-transform: uppercase; }
+.read-more { display: inline-block; margin-top: 15px; color: var(--dark-blue); font-weight: bold; text-decoration: none; }
+
+/* Стили Модального окна (ЛК) */
+.modal {
+    display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+}
+.modal-content {
+    background-color: white; margin: 10% auto; padding: 40px; width: 50%;
+    border-radius: 2px; position: relative; font-family: 'Helvetica', sans-serif;
+}
+.close-modal { position: absolute; right: 25px; top: 15px; font-size: 28px; cursor: pointer; }
+.account-tabs { display: flex; gap: 20px; border-bottom: 1px solid #eee; margin-bottom: 20px; }
+.tab-item { padding: 10px 0; cursor: pointer; color: var(--gray); }
+.tab-item.active { color: var(--red); border-bottom: 2px solid var(--red); font-weight: bold; }
+
+/* Стили блока О нас */
+.about-section {
+    padding: 100px 5%;
+    background-color: var(--white);
+    border-top: 1px solid #eee;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Модульная сетка [cite: 82] */
+    gap: 80px;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    color: var(--dark-blue); /* Акцентный синий [cite: 86] */
+}
+
+.mission-statement {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #111;
+}
+
+.about-text p {
+    color: var(--gray); /* Нейтральный серый [cite: 86] */
+    line-height: 1.8;
+}
+
+.about-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--red); /* Акцентный красный [cite: 86] */
+}
+
+.stat-desc {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.about-image img {
+    width: 100%;
+    filter: grayscale(100%); /* Футуристичный минимализм */
+    transition: filter 0.5s ease;
+}
+
+.about-image img:hover {
+    filter: grayscale(0%); /* Микровзаимодействие [cite: 72] */
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .about-container {
+        grid-template-columns: 1fr;
+    }
+}

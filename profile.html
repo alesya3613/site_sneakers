@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет | KicksVerse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html" style="text-decoration:none; color:inherit;">KICKSVERSE</a>
+            </div>
+            
+            <ul>
+                <li><a href="index.html#catalog">Каталог</a></li>
+                <li><a href="index.html#blog">Блог</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+        <aside class="profile-sidebar">
+            <div class="user-info">
+                <div class="avatar">MA</div>
+                <h3>Марк Астахов</h3>
+                <p>kicksverse@gmail.com</p> </div>
+            <nav class="profile-menu">
+                <button class="menu-btn active" onclick="showTab('orders')">История заказов</button>
+                <button class="menu-btn" onclick="showTab('wishlist')">Избранное</button>
+                <button class="menu-btn" onclick="showTab('settings')">Настройки</button>
+            </nav>
+        </aside>
+
+        <section class="profile-content">
+            <div id="orders" class="tab-content active">
+                <h2>История заказов</h2>
+                <div class="order-card">
+                    <div class="order-header">
+                        <span>Заказ #KV-8829</span>
+                        <span class="status-tag processing">В пути</span> </div>
+                    <div class="order-details">
+                        <p>Air Jordan 1 Retro High — <strong>450 BYN</strong></p>
+                        <p class="delivery-info">Ожидаемая дата: 22.03.2026</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="wishlist" class="tab-content">
+                <h2>Избранное (Wishlist)</h2>
+                <p class="empty-msg">Здесь вы можете отслеживать изменение цен на редкие пары.</p>
+                <div class="wishlist-grid">
+                    <div class="wish-item">
+                        <img src="https://www.crepslocker.com/cdn/shop/files/Adidas-yeezy-boost-350-v2-carbon-beluga-hq7045-crepslocker-side_jpg.jpg?v=1685364478" alt="Sneaker">
+                        <div>
+                            <h4>Yeezy Boost 350 V2</h4>
+                            <p class="current-price">920 BYN</p>
+                        </div>
+                        <button class="buy-btn">В корзину</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
